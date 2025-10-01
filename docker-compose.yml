@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  whisper-gradio:
+    build: .
+    container_name: whisper-gradio
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./audio:/app/audio     # wolumen z plikami audio
+    networks:
+      - ml-network
+    profiles:
+      - demo
+    command: python app.py
+
+networks:
+  ml-network:
+    driver: bridge
